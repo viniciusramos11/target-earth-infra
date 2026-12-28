@@ -1,0 +1,4 @@
+# Copy to bootstrap/terraform.tfvars (gitignored) and replace with real values before local apply.
+state_bucket_name  = "target-earth-tfstate-<unique-suffix>"
+alert_email        = "you@example.com"
+monthly_budget_usd = "3"

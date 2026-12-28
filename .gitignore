@@ -1,0 +1,29 @@
+# Terraform local state and cache
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.tflock
+crash.log
+crash.*.log
+
+# Variable files (never commit real tfvars; allow automated digest handoff file)
+*.tfvars
+*.tfvars.json
+!environments/prod/image.auto.tfvars.json
+
+# Overrides and CLI config
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Saved plans
+tfplan
+*.tfplan
+
+# OS / Environment
+.DS_Store
+.env
+.env.*
