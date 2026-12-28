@@ -16,6 +16,9 @@ variable "aws_region" {
   default     = "us-west-2"
 }
 
+# Declared ahead of Milestone 2 (Lambda module) so environments/prod/image.auto.tfvars.json stays valid.
+# Remove this ignore once the worker module consumes var.image_digest.
+# tflint-ignore: terraform_unused_declarations
 variable "image_digest" {
   description = "Immutable sha256 digest of the worker Lambda container image (populated by target-earth CI starting in Milestone 2)."
   type        = string

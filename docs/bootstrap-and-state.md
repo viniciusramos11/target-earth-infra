@@ -1,6 +1,6 @@
 # Bootstrap & Remote State
 
-> **Status:** Not yet applied. Run the steps below locally only after you have an AWS account, CLI credentials, and generated `.terraform.lock.hcl` files.
+> **Status:** Not yet applied. `.terraform.lock.hcl` files are already generated and committed; run the steps below locally only after you have an AWS account and CLI credentials.
 
 ## The Chicken-and-Egg First Apply
 
@@ -11,7 +11,7 @@ The `bootstrap/` root creates the S3 bucket that stores remote state for `enviro
    cp bootstrap/terraform.tfvars.example bootstrap/terraform.tfvars
    ```
 2. Replace the placeholders with your globally unique S3 bucket name and alert email address.
-3. Generate and commit `.terraform.lock.hcl` for all 5 platforms (see command below).
+3. Verify `.terraform.lock.hcl` is present in both `bootstrap/` and `environments/prod/` (already generated for `hashicorp/aws` `6.75.0` across 5 platforms).
 4. Review and apply locally:
    ```sh
    terraform -chdir=bootstrap init

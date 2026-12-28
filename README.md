@@ -2,7 +2,7 @@
 
 Infrastructure-as-Code repository for **Target Earth**, managing AWS `us-west-2` remote state, GitHub Actions OIDC IAM roles, cost guardrails, and production serverless resources via Terraform.
 
-> **Status:** Scaffold ready. AWS bootstrap has **not** been applied yet, `.terraform.lock.hcl` files have **not** been generated yet, and `modules/*` are placeholders (`.gitkeep`).
+> **Status:** Scaffold ready with `.terraform.lock.hcl` files generated and committed for both `bootstrap/` and `environments/prod/`. AWS bootstrap has **not** been applied yet, and `modules/*` are placeholders (`.gitkeep`).
 
 Application code, geospatial worker, backfill script, and static frontend live in the sibling repository: [`viniciusramos11/target-earth`](https://github.com/viniciusramos11/target-earth).
 
@@ -73,7 +73,7 @@ tflint --chdir=bootstrap --config="$(pwd)/.tflint.hcl"
 tflint --chdir=environments/prod --config="$(pwd)/.tflint.hcl"
 ```
 
-> `ci-infra.yml` runs with `-lockfile=readonly`, so CI will fail until `.terraform.lock.hcl` files are generated and committed in both `bootstrap/` and `environments/prod/`.
+> `ci-infra.yml` runs with `-lockfile=readonly` against the committed `.terraform.lock.hcl` files in both `bootstrap/` and `environments/prod/` (`hashicorp/aws` `6.75.0`).
 
 ## Documentation
 - [docs/architecture.md](docs/architecture.md) — Two-repo separation of duties, OIDC matrix, and planned modules.
@@ -81,7 +81,7 @@ tflint --chdir=environments/prod --config="$(pwd)/.tflint.hcl"
 - [docs/terraform-004-map.md](docs/terraform-004-map.md) — Mapping to HashiCorp Terraform Associate (`004`) exam objectives.
 
 ## Milestones
-- [ ] M0 — Scaffold, generate `.terraform.lock.hcl`, apply `bootstrap/` locally, set GitHub vars
+- [ ] M0 — Scaffold, generate `.terraform.lock.hcl` (done), apply `bootstrap/` locally, set GitHub vars
 - [ ] M1 — Data exploration & AOI verification (in `target-earth`)
 - [ ] M2 — `modules/ecr_worker`, scoped `target-earth-app-deploy` policy, digest handoff
 - [ ] M3 — Historical backfill (in `target-earth`)
